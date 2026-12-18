@@ -4,26 +4,22 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 public class BotPositioning {
     // singleton variables
     private static BotPositioning single_instance = null;
+
     private BotPositioning(LinearOpMode providedOp) {
         op = providedOp;
         components = Components.getInstance(providedOp);
     }
+
     final private LinearOpMode op;
     final private Components components;
 
 
-
-
-
-
-
-
-    public BotPosition getPosition()
-    {
+    public Position getPosition() {
         // check for cached position if it fails (?) or in a cooldown (?)
 
 
@@ -34,15 +30,29 @@ public class BotPositioning {
 
         Pose3D botPose = result.getBotpose();
 
+        if (botPose == null) {
+            return null; // mak beteter solution
+        }
+        Position position = botPose.getPosition();
+
 
         // TODO finish
         // more here https://docs.limelightvision.io/docs/docs-limelight/apis/ftc-programming#5-wheres-my-robot-megatag-1
 //        botPose.
 
-        return new BotPosition(1, 1, 1);
+        // add cachng or seomthing and make it properly aligned
+
+        return position;
     }
 
 
+    public void onFrame()
+    {
+        // TODO!! retrive ll result
+
+        LLResult result = null;
+        Pose3D botPose =
+    }
 
 
 
@@ -59,19 +69,5 @@ public class BotPositioning {
         }
 
         return single_instance;
-    }
-
-
-    public static class BotPosition {
-        final double x;
-        final double y;
-        final double z;
-
-        public BotPosition(double xA, double yA, double zA)
-        {
-            x = xA;
-            y = yA;
-            z = zA;
-        }
     }
 }
