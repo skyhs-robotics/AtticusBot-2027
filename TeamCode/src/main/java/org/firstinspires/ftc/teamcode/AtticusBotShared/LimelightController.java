@@ -38,23 +38,6 @@ public class LimelightController {
         // not done anything with yet
     }
 
-    /// Returns false if you could not find an AprilTag, or it just fails
-    public CompletableFuture<Boolean> rotateTowardsAprilTag()
-    {
-        return CompletableFuture.supplyAsync(() -> {
-
-            
-
-            return true;
-        });
-    }
-
-
-
-
-
-
-
 
     /// Returns the components singleton
     public static synchronized LimelightController getInstance(LinearOpMode providedOp)
